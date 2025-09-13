@@ -69,25 +69,25 @@ const ProductAnimation = () => {
       ref={containerRef}
       className="relative min-h-screen bg-gradient-to-br from-blue-50 via-cyan-50 to-blue-100 overflow-hidden"
     >
-      {/* Background Elements */}
+      {/* Background Elements - Responsive */}
       <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-32 h-32 bg-blue-200 rounded-full opacity-30 animate-pulse"></div>
-        <div className="absolute bottom-40 right-16 w-24 h-24 bg-cyan-200 rounded-full opacity-40 animate-bounce"></div>
-        <div className="absolute top-1/2 left-10 w-16 h-16 bg-blue-300 rounded-full opacity-20"></div>
+        <div className="absolute top-10 sm:top-20 left-4 sm:left-20 w-16 sm:w-32 h-16 sm:h-32 bg-blue-200 rounded-full opacity-30 animate-pulse"></div>
+        <div className="absolute bottom-20 sm:bottom-40 right-4 sm:right-16 w-12 sm:w-24 h-12 sm:h-24 bg-cyan-200 rounded-full opacity-40 animate-bounce"></div>
+        <div className="absolute top-1/2 left-2 sm:left-10 w-8 sm:w-16 h-8 sm:h-16 bg-blue-300 rounded-full opacity-20"></div>
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 py-20">
-        <div className="text-center mb-16">
-          <h2 className="text-5xl font-bold text-gray-800 mb-4">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+        <div className="text-center mb-8 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-800 mb-4 px-2">
             Experience the <span className="text-blue-600">Magic</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto px-4">
             Watch as our premium cocktail bomb transforms your drink into a fizzy masterpiece
           </p>
         </div>
 
-        {/* Animation Container */}
-        <div className="relative flex justify-center items-end h-96">
+        {/* Animation Container - Mobile Responsive */}
+        <div className="relative flex justify-center items-end h-64 sm:h-80 lg:h-96">
           
           {/* Cup Container */}
           <div className="relative">
@@ -95,7 +95,7 @@ const ProductAnimation = () => {
             <img
               src="/LIB96.png"
               alt="Empty Cocktail Glass"
-              className="w-64 h-80 object-contain drop-shadow-2xl relative z-20 transition-all duration-700"
+              className="w-40 h-48 sm:w-52 sm:h-64 lg:w-64 lg:h-80 object-contain drop-shadow-xl sm:drop-shadow-2xl relative z-20 transition-all duration-700"
               style={{
                 opacity: animationStage < 3 ? 1 : 0,
                 transform: `scale(${1 + magicIntensity * 0.1}) rotate(${magicIntensity * 2}deg)`,
@@ -107,7 +107,7 @@ const ProductAnimation = () => {
             <img
               src="/filletcup.png"
               alt="Filled Cocktail Glass"
-              className="absolute top-0 left-0 w-64 h-80 object-contain drop-shadow-2xl z-20 transition-all duration-300"
+              className="absolute top-0 left-0 w-40 h-48 sm:w-52 sm:h-64 lg:w-64 lg:h-80 object-contain drop-shadow-xl sm:drop-shadow-2xl z-20 transition-all duration-300"
               style={{
                 opacity: animationStage >= 3 ? 1 : 0, // Full opacity instantly
                 transform: `scale(1)`, // Same exact size as empty cup
@@ -188,11 +188,11 @@ const ProductAnimation = () => {
             )}
           </div>
 
-          {/* Cocktail Ball */}
+          {/* Cocktail Ball - Mobile Responsive */}
           <div 
             className="absolute transition-all duration-300 ease-out z-40"
             style={{
-              top: `${-120 + ballY}px`,
+              top: `${-80 + ballY * 0.7}px`, // Reduced distance for mobile
               left: '50%',
               transform: `translateX(-50%) rotate(${ballRotation}deg)`,
               opacity: ballOpacity,
@@ -201,9 +201,9 @@ const ProductAnimation = () => {
             <img
               src="/cocktailball.png"
               alt="Cocktail Ball"
-              className="w-16 h-16 object-contain drop-shadow-2xl"
+              className="w-10 h-10 sm:w-12 sm:h-12 lg:w-16 lg:h-16 object-contain drop-shadow-lg sm:drop-shadow-2xl"
               style={{
-                filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.3))',
+                filter: 'drop-shadow(0 5px 15px rgba(0,0,0,0.3))',
                 transform: `scale(${1 + magicIntensity * 0.2})`,
               }}
             />
@@ -248,14 +248,14 @@ const ProductAnimation = () => {
           )}
         </div>
 
-        {/* Progress Indicator */}
-        <div className="mt-16 flex justify-center">
+        {/* Progress Indicator - Mobile Responsive */}
+        <div className="mt-8 sm:mt-12 lg:mt-16 flex justify-center">
           <div className="bg-white rounded-full p-2 shadow-lg">
-            <div className="flex space-x-2">
+            <div className="flex space-x-1.5 sm:space-x-2">
               {[0, 1, 2, 3].map((stage) => (
                 <div
                   key={stage}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${
                     animationStage >= stage
                       ? 'bg-gradient-to-r from-pink-500 to-purple-500 scale-110 shadow-lg'
                       : 'bg-gray-300'
@@ -266,25 +266,25 @@ const ProductAnimation = () => {
           </div>
         </div>
 
-        {/* Text Overlay */}
-        <div className="mt-12 text-center">
+        {/* Text Overlay - Mobile Responsive */}
+        <div className="mt-6 sm:mt-8 lg:mt-12 text-center px-4">
           {animationStage === 0 && (
-            <p className="text-lg text-gray-600 animate-fade-in">
+            <p className="text-base sm:text-lg text-gray-600 animate-fade-in">
               Start with an empty glass... Scroll down to see the magic! ✨
             </p>
           )}
           {animationStage === 1 && (
-            <p className="text-lg text-pink-600 animate-fade-in font-semibold">
+            <p className="text-base sm:text-lg text-pink-600 animate-fade-in font-semibold">
               The cocktail bomb appears and starts falling... 🎯
             </p>
           )}
           {animationStage === 2 && (
-            <p className="text-lg text-purple-600 animate-fade-in font-semibold">
+            <p className="text-base sm:text-lg text-purple-600 animate-fade-in font-semibold">
               ✨ MAGICAL TRANSFORMATION HAPPENING ✨
             </p>
           )}
           {animationStage === 3 && (
-            <p className="text-lg text-green-600 animate-fade-in font-bold">
+            <p className="text-base sm:text-lg text-green-600 animate-fade-in font-bold">
               Perfect fizzy cocktail created! 🍹🎉
             </p>
           )}
